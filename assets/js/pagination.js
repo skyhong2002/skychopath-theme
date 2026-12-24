@@ -5,17 +5,32 @@ function pagination(isInfinite = true, done, isMasonry = false) {
     let loading = false;
     const target = document.querySelector('.gh-footer');
     const buttonElement = document.querySelector('.gh-loadmore');
+    const statusElement = document.querySelector('.skychopath-load-more-status');
+    const moreElement = statusElement?.parentElement;
+    const buttonLabel = buttonElement?.textContent;
+    let failed = false;
 
-    if (!document.querySelector('link[rel=next]') && buttonElement) {
-        buttonElement.remove();
+    // The server-rendered link stays as the no-JavaScript fallback and becomes the retry button
+    const setState = function (state) {
+        if (!moreElement) return;
+        moreElement.dataset.state = state;
+        statusElement.textContent = moreElement.dataset[state] || '';
+        buttonElement.textContent = state === 'error' ? moreElement.dataset.retry : buttonLabel;
+    };
+
+    if (!document.querySelector('link[rel=next]')) {
+        (moreElement || buttonElement)?.remove();
     }
 
     const loadNextPage = async function () {
         const nextElement = document.querySelector('link[rel=next]');
         if (!nextElement) return;
 
+        setState('loading');
+
         try {
             const res = await fetch(nextElement.href);
+            if (!res.ok) throw new Error(`Loading more posts failed: ${res.status}`);
             const html = await res.text();
             const parser = new DOMParser();
             const doc = parser.parseFromString(html, 'text/html');
@@ -44,15 +59,18 @@ function pagination(isInfinite = true, done, isMasonry = false) {
             const resNextElement = doc.querySelector('link[rel=next]');
             if (resNextElement && resNextElement.href) {
                 nextElement.href = resNextElement.href;
+                if (buttonElement) buttonElement.href = resNextElement.href;
             } else {
                 nextElement.remove();
-                if (buttonElement) {
-                    buttonElement.remove();
-                }
+                (moreElement || buttonElement)?.remove();
             }
+
+            failed = false;
+            setState('idle');
         } catch (e) {
-            nextElement.remove();
-            throw e;
+            // Keep the next link so the reader can retry instead of silently losing older posts
+            failed = true;
+            setState('error');
         }
     };
 
@@ -63,14 +81,14 @@ function pagination(isInfinite = true, done, isMasonry = false) {
     }
 
     const callback = async function (entries) {
-        if (loading) return;
+        if (loading || failed) return;
 
         loading = true;
 
         if (entries[0].isIntersecting) {
             // keep loading next page until target is out of the viewport or we've loaded the last page
             if (!isMasonry) {
-                while (target.getBoundingClientRect().top <= window.innerHeight && document.querySelector('link[rel=next]')) {
+                while (!failed && target.getBoundingClientRect().top <= window.innerHeight && document.querySelector('link[rel=next]')) {
                     await loadNextPage();
                 }
             } else {
@@ -87,9 +105,23 @@ function pagination(isInfinite = true, done, isMasonry = false) {
 
     const observer = new IntersectionObserver(callback);
 
+    if (buttonElement) {
+        buttonElement.addEventListener('click', async function (e) {
+            // Leave open-in-new-tab clicks alone
+            if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault();
+            if (loading) return;
+            loading = true;
+            const firstNew = feedElement.children.length;
+            await loadNextPage();
+            loading = false;
+            // The button may be gone now, so move focus to the first post that was added
+            if (failed) buttonElement.focus();
+            else feedElement.children[firstNew]?.querySelector('a')?.focus();
+        });
+    }
+
     if (isInfinite) {
         observer.observe(target);
-    } else {
-        buttonElement.addEventListener('click', loadNextPage);
     }
 }
