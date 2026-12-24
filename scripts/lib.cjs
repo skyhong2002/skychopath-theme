@@ -1,0 +1,10 @@
+const {chromium}=require('playwright-core');
+const exe=process.env.CHROMIUM_PATH;
+const BASE='http://localhost:24680';
+exports.BASE=BASE;
+exports.launch=()=>chromium.launch({executablePath:exe,args:['--disable-dev-shm-usage','--disable-gpu','--renderer-process-limit=1']});
+let cookie='';
+exports.api=async(method,path,body,isForm)=>{const h={Origin:BASE,'Accept-Version':'v6.0'};if(cookie)h.Cookie=cookie;if(body&&!isForm)h['Content-Type']='application/json';
+ const r=await fetch(BASE+'/ghost/api/admin/'+path,{method,headers:h,body:isForm?body:body&&JSON.stringify(body)});
+ const sc=r.headers.get('set-cookie');if(sc)cookie=sc.split(';')[0];const t=await r.text();if(!r.ok)throw new Error(method+' '+path+' '+r.status+' '+t.slice(0,400));try{return JSON.parse(t)}catch{return t}};
+exports.login=async()=>{await exports.api('POST','session/',{username:'demo@example.com',password:'<local-demo-password>'})};
