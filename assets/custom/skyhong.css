@@ -128,6 +128,37 @@ body {
     display: none;
 }
 
+.gh-content p {
+    text-wrap: pretty;
+}
+
+/* Text-only posts share the title size of posts with images, at a readable measure. */
+.gh-container.is-list .no-image .gh-card-title {
+    --factor: 1.05;
+}
+
+.gh-container.is-list .no-image .gh-card-wrapper {
+    max-width: 760px;
+}
+
+.gh-button-share {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.gh-article-meta-content > * {
+    display: inline-block;
+}
+
+.gh-content .kg-toggle-heading svg {
+    color: var(--color-secondary-text);
+}
+
+/* Fade the edge of code and tables while there is more to scroll to. */
+.skychopath-has-more {
+    mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}
+
 /* Keyboard and touch ------------------------------------------------------- */
 .skychopath-sr-only {
     position: absolute;
@@ -164,7 +195,17 @@ body {
     outline-offset: 3px;
 }
 
-.gh-form:focus-within {
+/* Rings on surfaces that do not follow the page background. */
+.pswp .pswp__button:focus-visible,
+.gh-content .skychopath-gate a:focus-visible {
+    outline-color: #fff;
+}
+
+.gh-navigation .gh-dropdown a:focus-visible {
+    outline-color: #15171a;
+}
+
+.gh-form:not(.error):focus-within {
     box-shadow: 0 0 0 3px var(--color-darker-gray);
 }
 
@@ -214,6 +255,41 @@ body {
 
     .gh-footer-copyright {
         line-height: 2.4;
+        text-align: center;
+    }
+
+    /* Same gutter for article text and the sections around it. */
+    :root {
+        --container-gap: max(4vmin, 20px);
+    }
+
+    .gh-article-title {
+        line-height: 1.25;
+    }
+
+    .gh-button-share {
+        padding-inline: 1em;
+    }
+
+    .gh-article-meta-content {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 0.75em;
+    }
+
+    .gh-article-meta-length .bull {
+        display: none;
+    }
+
+    /* Name the section before its picture. */
+    .tag-template .gh-archive.has-image .gh-archive-inner {
+        flex-direction: column;
+        gap: 24px;
+        align-items: stretch;
+    }
+
+    .tag-template .gh-archive.has-image {
+        margin-top: 16px;
     }
 
     .gh-archive:not(.has-image) {
@@ -295,7 +371,6 @@ body {
     margin-top: var(--grid-gap);
 }
 
-.skychopath-load-more-status:empty,
 .skychopath-load-more[data-state="loading"] .gh-loadmore {
     display: none;
 }
@@ -328,6 +403,7 @@ body {
     *, *::before, *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }
 
@@ -339,7 +415,30 @@ body {
     border-radius: 8px;
 }
 
-.skychopath-gate h2,
-.gh-content .skychopath-gate p a {
+.gh-content .skychopath-gate :is(h2, p, p a) {
     color: #fff;
+}
+
+.gh-content .skychopath-gate :is(h2, p, small, a) {
+    font-family: var(--gh-font-body, var(--font-sans));
+}
+
+.gh-content .skychopath-gate h2 {
+    font-size: 2.4rem;
+}
+
+.gh-content .skychopath-gate p {
+    margin-top: 12px;
+    font-size: 1.6rem;
+}
+
+.gh-content .skychopath-gate .gh-btn {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 12px 20px;
+    font-size: 1.6rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: #fff;
+    border-radius: 100px;
 }

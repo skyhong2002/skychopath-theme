@@ -18,6 +18,9 @@
                 <a class="gh-btn" data-portal="signup" href="#/portal/signup" style="color:{{@site.accent_color}}">{{t "Subscribe now"}}</a>
                 <p><small>{{t "Already have an account?"}} <a data-portal="signin" href="#/portal/signin">{{t "Sign in"}}</a></small></p>
             {{/if}}
+        {{else}}
+            <p>{{t "Sign-ups are currently closed, so the rest isn’t available."}}</p>
+            <a class="gh-btn" href="{{@site.url}}/" style="color:{{@site.accent_color}}">{{t "Go to the front page"}}</a>
         {{/if}}
     </div>
 </aside>

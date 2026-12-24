@@ -7,7 +7,7 @@
     const burger = navigation?.querySelector('.gh-burger');
 
     if (burger) {
-        const behindMenu = document.querySelectorAll('.skychopath-skip-link, #main-content, .gh-footer');
+        const behindMenu = document.querySelectorAll('.skychopath-skip-link, .gh-viewport > :not(.gh-navigation)');
 
         const sync = () => {
             const open = navigation.classList.contains('is-open');
@@ -32,10 +32,12 @@
         });
     }
 
-    // Images that open the lightbox on click also open it from the keyboard.
-    document.querySelectorAll('.kg-image-card > .kg-image[width][height], .kg-gallery-image > img, .gh-feature-image').forEach((image) => {
+    // Images that open the lightbox on click also open it from the keyboard. Archives have no lightbox.
+    const lightbox = document.querySelector('.pswp');
+    if (lightbox) document.querySelectorAll('.kg-image-card > .kg-image[width][height], .kg-gallery-image > img, .gh-feature-image').forEach((image) => {
         image.tabIndex = 0;
         image.setAttribute('role', 'button');
+        if (!image.alt) image.setAttribute('aria-label', lightbox.dataset.openLabel);
         image.addEventListener('keydown', (event) => {
             if (event.key !== 'Enter' && event.key !== ' ') return;
             event.preventDefault();
@@ -45,6 +47,13 @@
 
     // Wide code and tables scroll sideways, so they need to be reachable without a pointer.
     document.querySelectorAll('.gh-content pre, .gh-content .gh-table').forEach((element) => {
-        if (element.scrollWidth > element.clientWidth) element.tabIndex = 0;
+        const update = () => {
+            const hidden = element.scrollWidth - element.clientWidth;
+            element.classList.toggle('skychopath-has-more', hidden - element.scrollLeft > 1);
+            if (hidden > 0) element.tabIndex = 0;
+            else element.removeAttribute('tabindex');
+        };
+        element.addEventListener('scroll', update, {passive: true});
+        new ResizeObserver(update).observe(element);
     });
 })();

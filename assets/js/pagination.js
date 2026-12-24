@@ -106,6 +106,8 @@ function pagination(isInfinite = true, done, isMasonry = false) {
 
     if (buttonElement) {
         buttonElement.addEventListener('click', async function (e) {
+            // Leave open-in-new-tab clicks alone
+            if (e.ctrlKey || e.metaKey || e.shiftKey) return;
             e.preventDefault();
             if (loading) return;
             loading = true;
@@ -113,7 +115,8 @@ function pagination(isInfinite = true, done, isMasonry = false) {
             await loadNextPage();
             loading = false;
             // The button may be gone now, so move focus to the first post that was added
-            if (!failed) feedElement.children[firstNew]?.querySelector('a')?.focus();
+            if (failed) buttonElement.focus();
+            else feedElement.children[firstNew]?.querySelector('a')?.focus();
         });
     }
 

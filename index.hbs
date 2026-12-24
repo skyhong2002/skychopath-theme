@@ -2,7 +2,7 @@
 {{!-- The tag above means: insert everything in this file into the body of the default.hbs template --}}
 
 <main id="main-content" tabindex="-1" class="gh-main gh-outer">
-    <section class="gh-archive gh-inner">
+    <section class="gh-archive{{#if @custom.show_publication_info_sidebar}} has-sidebar{{/if}} gh-inner">
         <div class="gh-archive-inner">
             <header class="gh-archive-wrapper">
                 <h1 class="gh-article-title is-title">{{t "All posts"}}</h1>
