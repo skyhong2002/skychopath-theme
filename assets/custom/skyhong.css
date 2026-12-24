@@ -156,7 +156,12 @@ body {
 
 /* Fade the edge of code and tables while there is more to scroll to. */
 .skychopath-has-more {
-    mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+}
+
+/* The mask would also cut off the focus ring. */
+.skychopath-has-more:focus-visible {
+    mask-image: none;
 }
 
 /* Keyboard and touch ------------------------------------------------------- */
@@ -203,6 +208,10 @@ body {
 
 .gh-navigation .gh-dropdown a:focus-visible {
     outline-color: #15171a;
+}
+
+.gh-form.error:focus-within {
+    box-shadow: 0 0 0 3px #b00020;
 }
 
 .gh-form:not(.error):focus-within {
@@ -274,7 +283,25 @@ body {
     .gh-article-meta-content {
         display: flex;
         flex-wrap: wrap;
-        column-gap: 0.75em;
+        column-gap: 0.4em;
+    }
+
+    .gh-article-meta {
+        margin-right: 16px;
+    }
+
+    .gh-article-meta-date:not(:last-child)::after {
+        content: " ·";
+    }
+
+    /* Same distance from the site header to the title on every kind of page. */
+    .page-template .gh-article-header,
+    .gh-article-header {
+        margin-top: 24px;
+    }
+
+    .gh-navigation + .gh-main:has(.skychopath-home) .gh-container {
+        margin-top: 24px;
     }
 
     .gh-article-meta-length .bull {

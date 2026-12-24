@@ -59,6 +59,7 @@ function pagination(isInfinite = true, done, isMasonry = false) {
             const resNextElement = doc.querySelector('link[rel=next]');
             if (resNextElement && resNextElement.href) {
                 nextElement.href = resNextElement.href;
+                if (buttonElement) buttonElement.href = resNextElement.href;
             } else {
                 nextElement.remove();
                 (moreElement || buttonElement)?.remove();
