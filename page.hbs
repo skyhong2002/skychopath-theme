@@ -3,7 +3,10 @@
 
 {{#post}}
 
-<main class="gh-main">
+<main id="main-content" tabindex="-1" class="gh-main">
+    {{#match @page.show_title_and_feature_image}}{{else}}
+        <h1 class="skychopath-sr-only">{{title}}</h1>
+    {{/match}}
     <article class="gh-article {{post_class}}">
 
         {{#match @page.show_title_and_feature_image}}

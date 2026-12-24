@@ -106,6 +106,10 @@ function lightbox(trigger) {
             image.src = item.src;
         });
 
+        gallery.listen('destroy', function () {
+            e.target.focus({preventScroll: true});
+        });
+
         gallery.init();
 
         return false;

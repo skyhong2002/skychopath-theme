@@ -1,0 +1,15 @@
+{{!< default}}
+{{!-- Keeps the site navigation and search available when a link is broken --}}
+
+<main id="main-content" tabindex="-1" class="gh-main gh-outer skychopath-error">
+    <div class="gh-inner skychopath-error-inner">
+        <p class="skychopath-error-code">404</p>
+        <h1 class="gh-article-title is-title">{{t "Page not found"}}</h1>
+        <p class="gh-article-excerpt is-body">{{t "The link may be out of date, or the page may have moved. Try searching, or start from one of these."}}</p>
+        <div class="skychopath-error-actions">
+            <button class="gh-button" type="button" data-ghost-search>{{> "icons/search"}} {{t "Search this site"}}</button>
+            <a class="skychopath-text-link" href="{{@site.url}}">{{t "Go to the front page"}}</a>
+        </div>
+        {{> "skychopath/recent-posts"}}
+    </div>
+</main>

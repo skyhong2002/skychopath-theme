@@ -63,3 +63,283 @@
     outline: 3px solid currentColor;
     outline-offset: 4px;
 }
+
+/* Reading ------------------------------------------------------------------
+   Most posts are Traditional Chinese while the publication language is English,
+   so name TC fonts explicitly and undo the tight Latin tracking and leading. */
+:root {
+    --font-sans: Inter, "Helvetica Neue", "Segoe UI", Roboto, "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* 4.5:1 on the site's light blue background; the Source default is 4.3:1. */
+:root:not(.has-light-text) {
+    --color-secondary-text: rgb(0 0 0 / 0.66);
+}
+
+body {
+    text-autospace: normal;
+}
+
+.gh-content {
+    letter-spacing: 0;
+    line-height: 1.8;
+}
+
+.gh-content :is(h1, h2, h3, h4),
+.gh-article-title,
+.gh-card-title {
+    letter-spacing: 0;
+    line-height: 1.35;
+}
+
+.gh-card,
+.gh-card-wrapper {
+    min-width: 0;
+}
+
+.gh-card-title,
+.gh-article-title {
+    overflow-wrap: anywhere;
+}
+
+/* Archive headers: keep the first post visible without scrolling. */
+.gh-archive:not(.has-image) {
+    margin-block: 40px 24px;
+}
+
+.gh-archive:not(.has-image) .gh-archive-inner {
+    padding-bottom: 32px;
+}
+
+.gh-article-excerpt {
+    letter-spacing: 0;
+    line-height: 1.6;
+}
+
+.gh-card-excerpt {
+    line-height: 1.6;
+}
+
+.paged .gh-container {
+    margin-top: 0;
+}
+
+.gh-author-social:not(:has(a)) {
+    display: none;
+}
+
+/* Keyboard and touch ------------------------------------------------------- */
+.skychopath-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.skychopath-skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 4000000;
+    padding: 12px 20px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--ghost-accent-color);
+    border-radius: 6px;
+    transform: translateY(-200%);
+}
+
+.skychopath-skip-link:focus {
+    transform: none;
+}
+
+#main-content:focus {
+    outline: none;
+}
+
+:is(a, button, input, [tabindex="0"]):focus-visible {
+    outline: 3px solid var(--color-darker-gray);
+    outline-offset: 3px;
+}
+
+.gh-form:focus-within {
+    box-shadow: 0 0 0 3px var(--color-darker-gray);
+}
+
+.gh-form-input:focus-visible {
+    outline: none;
+}
+
+:where(:root:not(.has-light-text)) .gh-form-input::placeholder {
+    color: rgb(0 0 0 / 0.6);
+}
+
+.gh-navigation .nav-current > a {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+}
+
+/* The dropdown now sits beside its toggle instead of inside the button. */
+.gh-more-item {
+    position: relative;
+}
+
+.gh-dropdown {
+    list-style: none;
+}
+
+@media (max-width: 767px) {
+    .gh-icon-button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .gh-burger {
+        margin-right: -10px;
+        margin-left: 0;
+    }
+
+    #gh-navigation .nav {
+        gap: 4px;
+    }
+
+    #gh-navigation .nav a,
+    .gh-footer-menu a {
+        min-height: 44px;
+        padding-inline: 12px;
+    }
+
+    .gh-footer-copyright {
+        line-height: 2.4;
+    }
+
+    .gh-archive:not(.has-image) {
+        margin-block: 16px 16px;
+    }
+
+    .skychopath-home-title {
+        margin-top: 0;
+    }
+}
+
+/* Shared text link --------------------------------------------------------- */
+.skychopath-text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Recent posts (homepage and 404) ------------------------------------------ */
+.skychopath-recent {
+    max-width: 720px;
+    margin: 64px auto 0;
+}
+
+.skychopath-recent-header {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.skychopath-recent-title {
+    font-size: 2rem;
+}
+
+.skychopath-recent-list {
+    padding: 0;
+    list-style: none;
+}
+
+.skychopath-recent-list a {
+    display: flex;
+    gap: 4px 24px;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.skychopath-recent-name {
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.skychopath-recent-date {
+    flex-shrink: 0;
+    font-size: 1.4rem;
+    color: var(--color-secondary-text);
+}
+
+@media (max-width: 767px) {
+    .skychopath-recent-list a {
+        flex-direction: column;
+    }
+}
+
+/* Load more ---------------------------------------------------------------- */
+.skychopath-load-more {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    margin-top: var(--grid-gap);
+}
+
+.skychopath-load-more-status:empty,
+.skychopath-load-more[data-state="loading"] .gh-loadmore {
+    display: none;
+}
+
+/* 404 ---------------------------------------------------------------------- */
+.skychopath-error-inner {
+    max-width: 720px;
+    margin-block: clamp(40px, 6vw, 80px);
+}
+
+.skychopath-error-code {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-secondary-text);
+}
+
+.skychopath-error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    margin-top: 28px;
+}
+
+.skychopath-error-actions .gh-button {
+    min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* Gated posts. Ghost only injects these colors while memberships are enabled. */
+.skychopath-gate {
+    padding: 40px 24px;
+    text-align: center;
+    color: #fff;
+    border-radius: 8px;
+}
+
+.skychopath-gate h2,
+.gh-content .skychopath-gate p a {
+    color: #fff;
+}

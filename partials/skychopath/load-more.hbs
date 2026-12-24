@@ -1,0 +1,7 @@
+{{!-- Link works without JavaScript; assets/js/pagination.js upgrades it to infinite scroll with a retry state. --}}
+{{#if pagination.next}}
+    <div class="skychopath-load-more" data-loading="{{t "Loading more posts…"}}" data-error="{{t "Couldn’t load more posts."}}" data-retry="{{t "Try again"}}">
+        <p class="skychopath-load-more-status" role="status"></p>
+        <a class="gh-button gh-loadmore" href="{{page_url pagination.next}}">{{t "Older Posts"}}</a>
+    </div>
+{{/if}}
