@@ -119,20 +119,14 @@ function lightbox(trigger) {
                 var rect = control.getBoundingClientRect();
                 return rect.width && rect.left >= 0 && rect.left < window.innerWidth && getComputedStyle(control).visibility !== 'hidden';
             });
-            if (!controls.length) {
-                event.preventDefault();
-                return;
-            }
+            // Always move by index: the browser's own order would also visit links on off-screen slides
+            event.preventDefault();
+            if (!controls.length) return;
 
             var current = controls.indexOf(document.activeElement);
             var last = controls.length - 1;
-            if (event.shiftKey && current <= 0) {
-                event.preventDefault();
-                controls[last].focus();
-            } else if (!event.shiftKey && (current === -1 || current === last)) {
-                event.preventDefault();
-                controls[0].focus();
-            }
+            var next = event.shiftKey ? (current <= 0 ? last : current - 1) : (current + 1) % controls.length;
+            controls[next].focus();
         };
 
         gallery.listen('destroy', function () {
