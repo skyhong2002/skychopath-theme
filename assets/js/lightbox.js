@@ -114,8 +114,10 @@ function lightbox(trigger) {
         var onKeydown = function (event) {
             if (event.key !== 'Tab') return;
 
-            var controls = Array.from(pswpElement.querySelectorAll('button')).filter(function (button) {
-                return button.offsetWidth && getComputedStyle(button).visibility !== 'hidden';
+            // The link is PhotoSwipe's fallback for an image that failed to load; neighbouring slides sit off screen
+            var controls = Array.from(pswpElement.querySelectorAll('button, .pswp__error-msg a')).filter(function (control) {
+                var rect = control.getBoundingClientRect();
+                return rect.width && rect.left >= 0 && rect.left < window.innerWidth && getComputedStyle(control).visibility !== 'hidden';
             });
             if (!controls.length) {
                 event.preventDefault();
