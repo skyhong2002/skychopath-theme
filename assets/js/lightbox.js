@@ -106,7 +106,44 @@ function lightbox(trigger) {
             image.src = item.src;
         });
 
+        // Keep the keyboard inside the lightbox, then put the page back exactly as it was
+        var background = Array.from(document.body.children).filter(function (element) {
+            return element !== pswpElement && !element.inert;
+        });
+
+        var onKeydown = function (event) {
+            if (event.key !== 'Tab') return;
+
+            // The link is PhotoSwipe's fallback for an image that failed to load; neighbouring slides sit off screen
+            var controls = Array.from(pswpElement.querySelectorAll('button, .pswp__error-msg a')).filter(function (control) {
+                var rect = control.getBoundingClientRect();
+                return rect.width && rect.left >= 0 && rect.left < window.innerWidth && getComputedStyle(control).visibility !== 'hidden';
+            });
+            // Always move by index: the browser's own order would also visit links on off-screen slides
+            event.preventDefault();
+            if (!controls.length) return;
+
+            var current = controls.indexOf(document.activeElement);
+            var last = controls.length - 1;
+            var next = event.shiftKey ? (current <= 0 ? last : current - 1) : (current + 1) % controls.length;
+            controls[next].focus();
+        };
+
+        gallery.listen('destroy', function () {
+            document.removeEventListener('keydown', onKeydown);
+            background.forEach(function (element) {
+                element.inert = false;
+            });
+            e.target.focus({preventScroll: true});
+        });
+
         gallery.init();
+
+        background.forEach(function (element) {
+            element.inert = true;
+        });
+        document.addEventListener('keydown', onKeydown);
+        pswpElement.focus({preventScroll: true});
 
         return false;
     };

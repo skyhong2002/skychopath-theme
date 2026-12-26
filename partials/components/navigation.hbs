@@ -10,13 +10,13 @@
                 {{/if}}
             </a>
             {{> "search-toggle"}}
-            <button class="gh-burger gh-icon-button" aria-label="{{t "Menu"}}">
+            <button class="gh-burger gh-icon-button" type="button" aria-label="{{t "Menu"}}" aria-expanded="false" aria-controls="gh-navigation-menu">
                 {{> "icons/burger"}}
                 {{> "icons/close"}}
             </button>
         </div>
 
-        <nav class="gh-navigation-menu">
+        <nav id="gh-navigation-menu" class="gh-navigation-menu" aria-label="{{t "Menu"}}" data-more-label="{{t "More"}}">
             {{navigation}}
             {{#unless @site.members_enabled}}
                 {{#match navigationLayout "Stacked"}}

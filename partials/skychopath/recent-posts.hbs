@@ -1,0 +1,22 @@
+{{#get "posts" limit="5" as |recent pages|}}
+    {{#if recent}}
+        <section class="skychopath-recent" aria-labelledby="recent-posts-title">
+            <div class="skychopath-recent-header">
+                <h2 class="skychopath-recent-title" id="recent-posts-title">{{t "Recent posts"}}</h2>
+                {{#match pages.total ">" @config.posts_per_page}}
+                    <a class="skychopath-text-link" href="{{@site.url}}/page/2/">{{t "See all"}}</a>
+                {{/match}}
+            </div>
+            <ul class="skychopath-recent-list">
+                {{#foreach recent}}
+                    <li>
+                        <a href="{{url}}">
+                            <span class="skychopath-recent-name">{{title}}</span>
+                            <time class="skychopath-recent-date" datetime="{{date format="YYYY-MM-DD"}}">{{date}}</time>
+                        </a>
+                    </li>
+                {{/foreach}}
+            </ul>
+        </section>
+    {{/if}}
+{{/get}}
