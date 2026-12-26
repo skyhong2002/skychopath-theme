@@ -221,6 +221,22 @@ body {
 /* Rings on surfaces that do not follow the page background. */
 .pswp .pswp__button:focus-visible {
     outline-color: #fff;
+    outline-offset: -3px;
+}
+
+.pswp__error-msg a:focus-visible {
+    outline-color: #fff;
+    outline-offset: 0;
+}
+
+.pswp .pswp__error-msg,
+.pswp .pswp__error-msg a {
+    color: #fff;
+}
+
+/* PhotoSwipe fades the controls after pointer inactivity, even during keyboard use. */
+.pswp__ui:has(:focus-visible) :is(.pswp__top-bar, .pswp__button--arrow--left, .pswp__button--arrow--right) {
+    opacity: 1;
 }
 
 .gh-content .skychopath-gate a:focus-visible {
@@ -418,10 +434,6 @@ body {
     align-items: center;
     margin-top: var(--grid-gap);
     padding-bottom: 8px; /* room for the focus ring, the feed clips its overflow */
-}
-
-.skychopath-load-more[data-state="loading"] .gh-loadmore:not(:focus) {
-    display: none;
 }
 
 /* 404 ---------------------------------------------------------------------- */
