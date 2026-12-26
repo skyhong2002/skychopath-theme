@@ -36,6 +36,8 @@ function pagination(isInfinite = true, done, isMasonry = false) {
             const doc = parser.parseFromString(html, 'text/html');
 
             const postElements = doc.querySelectorAll('.gh-feed:not(.gh-featured):not(.gh-related) > *');
+            // A maintenance or proxy page can answer 200 without being the next page of posts
+            if (!doc.querySelector('.gh-feed .gh-card')) throw new Error('Loading more posts failed: no posts in the response');
             const fragment = document.createDocumentFragment();
             const elems = [];
 
@@ -50,7 +52,10 @@ function pagination(isInfinite = true, done, isMasonry = false) {
                 elems.push(clonedItem);
             });
 
+            // The link is about to be hidden or removed, so hand its focus to the first post that was added
+            const hadFocus = buttonElement && document.activeElement === buttonElement;
             feedElement.appendChild(fragment);
+            if (hadFocus) elems[0].querySelector('a')?.focus();
 
             if (done) {
                 done(elems, loadNextWithCheck);
@@ -112,12 +117,10 @@ function pagination(isInfinite = true, done, isMasonry = false) {
             e.preventDefault();
             if (loading) return;
             loading = true;
-            const firstNew = feedElement.children.length;
+            // Safari does not focus links on click, and loadNextPage() moves focus from the link to the new posts
+            buttonElement.focus();
             await loadNextPage();
             loading = false;
-            // The button may be gone now, so move focus to the first post that was added
-            if (failed) buttonElement.focus();
-            else feedElement.children[firstNew]?.querySelector('a')?.focus();
         });
     }
 

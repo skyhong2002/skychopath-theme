@@ -106,11 +106,48 @@ function lightbox(trigger) {
             image.src = item.src;
         });
 
+        // Keep the keyboard inside the lightbox, then put the page back exactly as it was
+        var background = Array.from(document.body.children).filter(function (element) {
+            return element !== pswpElement && !element.inert;
+        });
+
+        var onKeydown = function (event) {
+            if (event.key !== 'Tab') return;
+
+            var controls = Array.from(pswpElement.querySelectorAll('button')).filter(function (button) {
+                return button.offsetWidth && getComputedStyle(button).visibility !== 'hidden';
+            });
+            if (!controls.length) {
+                event.preventDefault();
+                return;
+            }
+
+            var current = controls.indexOf(document.activeElement);
+            var last = controls.length - 1;
+            if (event.shiftKey && current <= 0) {
+                event.preventDefault();
+                controls[last].focus();
+            } else if (!event.shiftKey && (current === -1 || current === last)) {
+                event.preventDefault();
+                controls[0].focus();
+            }
+        };
+
         gallery.listen('destroy', function () {
+            document.removeEventListener('keydown', onKeydown);
+            background.forEach(function (element) {
+                element.inert = false;
+            });
             e.target.focus({preventScroll: true});
         });
 
         gallery.init();
+
+        background.forEach(function (element) {
+            element.inert = true;
+        });
+        document.addEventListener('keydown', onKeydown);
+        pswpElement.focus({preventScroll: true});
 
         return false;
     };

@@ -76,6 +76,24 @@
     --color-secondary-text: rgb(0 0 0 / 0.66);
 }
 
+/* Text on the accent color: white, or black when the accent is too light for white (WCAG luminance). */
+:root {
+    --skychopath-on-accent: #fff;
+}
+
+@supports (color: color(from red srgb-linear r g b)) {
+    :root {
+        --skychopath-on-accent: color(from var(--ghost-accent-color) srgb-linear
+            clamp(0, (0.179 - (0.2126 * r + 0.7152 * g + 0.0722 * b)) * 10000, 1)
+            clamp(0, (0.179 - (0.2126 * r + 0.7152 * g + 0.0722 * b)) * 10000, 1)
+            clamp(0, (0.179 - (0.2126 * r + 0.7152 * g + 0.0722 * b)) * 10000, 1));
+    }
+}
+
+.gh-button:where(:not(.gh-button-share)) {
+    color: var(--skychopath-on-accent);
+}
+
 body {
     text-autospace: normal;
 }
@@ -181,7 +199,7 @@ body {
     z-index: 4000000;
     padding: 12px 20px;
     font-weight: 600;
-    color: #fff;
+    color: var(--skychopath-on-accent);
     background: var(--ghost-accent-color);
     border-radius: 6px;
     transform: translateY(-200%);
@@ -201,9 +219,12 @@ body {
 }
 
 /* Rings on surfaces that do not follow the page background. */
-.pswp .pswp__button:focus-visible,
-.gh-content .skychopath-gate a:focus-visible {
+.pswp .pswp__button:focus-visible {
     outline-color: #fff;
+}
+
+.gh-content .skychopath-gate a:focus-visible {
+    outline-color: var(--skychopath-on-accent);
 }
 
 .gh-navigation .gh-dropdown a:focus-visible {
@@ -396,9 +417,10 @@ body {
     gap: 12px;
     align-items: center;
     margin-top: var(--grid-gap);
+    padding-bottom: 8px; /* room for the focus ring, the feed clips its overflow */
 }
 
-.skychopath-load-more[data-state="loading"] .gh-loadmore {
+.skychopath-load-more[data-state="loading"] .gh-loadmore:not(:focus) {
     display: none;
 }
 
@@ -438,12 +460,12 @@ body {
 .skychopath-gate {
     padding: 40px 24px;
     text-align: center;
-    color: #fff;
+    color: var(--skychopath-on-accent);
     border-radius: 8px;
 }
 
 .gh-content .skychopath-gate :is(h2, p, p a) {
-    color: #fff;
+    color: var(--skychopath-on-accent);
 }
 
 .gh-content .skychopath-gate :is(h2, p, small, a) {
@@ -466,6 +488,6 @@ body {
     font-size: 1.6rem;
     font-weight: 600;
     text-decoration: none;
-    background: #fff;
+    background: var(--skychopath-on-accent);
     border-radius: 100px;
 }

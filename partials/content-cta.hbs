@@ -20,7 +20,14 @@
             {{/if}}
         {{else}}
             <p>{{t "Sign-ups are currently closed, so the rest isn’t available."}}</p>
-            <a class="gh-btn" href="{{@site.url}}/page/2/" style="color:{{@site.accent_color}}">{{t "All posts"}}</a>
+            {{!-- /page/2/ only exists once there is more than one page of posts --}}
+            {{#get "posts" limit="1" as |latest pages|}}
+                {{#match pages.total ">" @config.posts_per_page}}
+                    <a class="gh-btn" href="{{@site.url}}/page/2/" style="color:{{@site.accent_color}}">{{t "All posts"}}</a>
+                {{else}}
+                    <a class="gh-btn" href="{{@site.url}}/" style="color:{{@site.accent_color}}">{{t "Go to the front page"}}</a>
+                {{/match}}
+            {{/get}}
         {{/if}}
     </div>
 </aside>
